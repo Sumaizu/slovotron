@@ -659,7 +659,7 @@ test('оверлей: в чате — особые ники и смайлики;
   frame.remove();
 });
 
-test('оверлей: снежный ник — по нику бежит блик, в лад у всех сообщений', async () => {
+test('оверлей: ник higashi_vo — бьётся сердцем, в лад у всех сообщений', async () => {
   fresh();
   const { frame, w, chat } = await playing();
   const style = (node, pseudo) => w.getComputedStyle(node, pseudo);
@@ -669,13 +669,13 @@ test('оверлей: снежный ник — по нику бежит бли�
   chat.onMessage('higashi_vo', 'я тут', false, { login: 'higashi_vo' });
   await until(() => lines().length === 2, 'два сообщения');
   eq(style(lines()[0]).borderTopWidth, '0px');
-  eq(style(lines()[0].querySelector('b')).animationName, 'snow-glint');
+  eq(style(lines()[0].querySelector('b')).animationName, 'heartbeat');
   ok(lines()[0].querySelector('b').classList.contains('snow'));
   await until(() => {
-    const phases = w.document.getAnimations().filter((item) => item.animationName === 'snow-glint')
+    const phases = w.document.getAnimations().filter((item) => item.animationName === 'heartbeat')
       .map((item) => item.effect.getComputedTiming().progress);
     return phases.length === 2 && !phases.includes(null) && Math.abs(phases[0] - phases[1]) < 0.02;
-  }, 'блик идёт в лад');
+  }, 'сердцебиение идёт в лад');
   frame.remove();
 });
 
