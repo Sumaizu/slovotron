@@ -675,7 +675,7 @@ test('чат: особые ники узнаются по логину — в л
   const { game } = await startRound();
   eq(Array.from(STARS), [['sumaizu', 'rainbow'], ['sukoshissrb', 'white'], ['fra3a', 'thyme'],
     ['welovegames', 'heart'], ['higashi_vo', 'snow'], ['renozis', 'glare'],
-    ['sulffur_', 'gem']]);
+    ['sulffur_', 'gem'], ['seruka', 'sakura']]);
   game.feed('Sumaizu', 'привет всем', { login: 'sumaizu' });
   game.feed('Петя', 'привет всем', { login: 'petya' });
   game.feed('Ник На Кириллице', 'привет всем', { login: 'sumaizu' });
@@ -686,9 +686,10 @@ test('чат: особые ники узнаются по логину — в л
   game.feed('higashi_vo', 'привет всем');
   game.feed('Renozis', 'привет всем', { login: 'renozis' });
   game.feed('sulffur_', 'привет всем');
+  game.feed('Seruka', 'привет всем', { login: 'seruka' });
   game.feed('constructor', 'привет всем');
   eq(game.snapshot().feed.map((m) => m.star), ['rainbow', '', 'rainbow', '', 'rainbow', 'white', 'thyme', 'snow', 'glare', 'gem',
-    '']);
+    'sakura', '']);
   eq(game.snapshot().stars, Array.from(STARS));
   await say(game, 'WELOVEGAMES', 'молот', { login: 'welovegames' });
   await say(game, 'Sumaizu', 'серп', { login: 'sumaizu' });
