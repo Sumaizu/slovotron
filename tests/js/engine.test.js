@@ -446,6 +446,16 @@ test('команды: только для стримера и модератор
   eq(quiet.state, 'playing');
 });
 
+test('команды: Sumaizu управляет игрой на любом канале, даже без галочки; сброс — только у себя', async () => {
+  const { game } = await startRound({ settings: { chat_commands: false, channel: 'streamer' } });
+  eq(game.feed('Самозванец', '!словотрон-пауза', { login: 'samozvanec', mod: true }), null);
+  eq(game.feed('Sumaizu', '!словотрон-пауза', { login: 'sumaizu' }).command, 'pause');
+  eq(game.state, 'paused');
+  eq(game.feed('Sumaizu', '!словотрон-сброс', { login: 'sumaizu', mod: true }), null);
+  const own = (await startRound({ settings: { chat_commands: false, channel: 'sumaizu' } })).game;
+  eq(own.feed('Sumaizu', '!словотрон-сброс', { login: 'sumaizu' }).command, 'reset');
+});
+
 test('пауза: раунд замирает, «продолжить» возвращает его с того же места', async () => {
   const { game, clock, backend, events } = await startRound({ settings: { hint_every: 60 } });
   await say(game, 'Вася', 'кузница');
