@@ -5,6 +5,7 @@ export const DEFAULTS = {
   pause: 20,
   hint_every: 180,
   chat_commands: true,
+  chat_bot: true,
   reset_mode: 'never',
   reset_hour: 6,
   reset_hours: 12,
@@ -62,6 +63,7 @@ export function clean(raw) {
   s.hint_every = int(raw.hint_every, d.hint_every, 0, 3600);
   if (s.hint_every) s.hint_every = Math.max(HINT_MIN, s.hint_every);
   s.chat_commands = flag(raw.chat_commands, d.chat_commands);
+  s.chat_bot = flag(raw.chat_bot, d.chat_bot);
   s.reset_mode = RESET_MODES.includes(raw.reset_mode) ? raw.reset_mode : d.reset_mode;
   s.reset_hour = int(raw.reset_hour, d.reset_hour, 0, 23);
   s.reset_hours = int(raw.reset_hours, d.reset_hours, 1, 720);

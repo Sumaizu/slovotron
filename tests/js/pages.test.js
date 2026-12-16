@@ -980,7 +980,7 @@ test('страница: кнопка «Настройки» открывает �
     ok(place(element(w, id)).left >= place(panel).left && place(element(w, id)).right <= place(panel).right, id);
   }
   eq(all(w, '.check code').map((node) => node.textContent), ['!словотрон-раунд', '!словотрон-подсказка',
-    '!словотрон-пауза', '!словотрон-сброс']);
+    '!словотрон-пауза', '!словотрон-сброс', '!игры', '!правила', '!команды', '!баг']);
   no(panel.textContent.includes('!подсказка') || panel.textContent.includes('голосован'));
   toggle.click();
   ok(panel.hidden);

@@ -4,7 +4,7 @@ import { clean, fromQuery } from './config.js';
 import { demoState } from './demo.js';
 import { Game, Scores } from './engine.js';
 import { playAll } from './sound.js';
-import { PlayTracker, playNote, reportPlay } from './stats.js';
+import { PlayTracker, chatEvent, chatNote, playNote, reportChat, reportPlay } from './stats.js';
 import { View } from './view.js';
 
 const CODE_FILES = ['overlay.html', 'css/overlay.css', 'js/overlay.js', 'js/view.js', 'js/engine.js', 'js/backends.js',
@@ -100,6 +100,9 @@ function run(view) {
     onMessage: (name, text, mod, details) => game.feed(name, text, Object.assign({ mod }, details)),
     onClear: (removed) => game.unsay(removed),
     onStatus: () => refresh(),
+  });
+  game.listeners.push((event) => {
+    reportChat(chatNote('slovotron', settings, chat.status.roomId, chatEvent(event, game)));
   });
   let queued = false;
   function refresh() {

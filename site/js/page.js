@@ -4,7 +4,7 @@ import { clean, fromQuery, toQuery } from './config.js';
 const STORAGE_KEY = 'slovotron.settings';
 const NUMBERS = ['pause', 'hint_every', 'reset_hour', 'reset_hours', 'volume'];
 const TEXTS = ['backend', 'difficulty', 'reset_mode'];
-const FLAGS = ['chat_commands', 'sound', 'mini'];
+const FLAGS = ['chat_commands', 'chat_bot', 'sound', 'mini'];
 const DATE_MODES = ['day', 'week', 'month'];
 const BACKEND_HINTS = {
   kontekstno: 'Слово загадывает и сравнивает сайт контекстно.рф.',

@@ -1,4 +1,5 @@
 export const DEVELOPER = 'sumaizu';
+export const HELPER = 'seruka';
 export const COMMANDS = new Map([
   ['!словотрон-раунд', 'skip'], ['!словотрон-рестарт', 'skip'], ['!словотрон-рес', 'skip'],
   ['!srestart', 'skip'], ['!sres', 'skip'],
@@ -278,7 +279,7 @@ export class Game {
       const name = String(user || '').trim();
       const message = String(text || '').normalize('NFC').replace(INVISIBLE, '').trim();
       login = String(login || '').toLowerCase();
-      if (!name || !message || IGNORED.has(login || name.toLowerCase())) return null;
+      if (!name || !message || this._ignored(login || name.toLowerCase())) return null;
       const entry = this._say(name, message, msgId, login, color, emotes);
       if (message.charAt(0) === '!') return this._command(message, mod, login);
       if (this.state !== 'playing') return null;
@@ -538,6 +539,10 @@ export class Game {
     }
     if (this.scores.since === null) this.scores.mark(this.clock());
     this._resetDue = nextReset(this.scores.since, s.reset_mode, s.reset_hour || 0, s.reset_hours || 12);
+  }
+
+  _ignored(login) {
+    return IGNORED.has(login) || (login === HELPER && Boolean(this.s.channel) && this.s.channel !== DEVELOPER);
   }
 
   _allowed(command, mod, login) {

@@ -917,3 +917,12 @@ test('игра: много раундов подряд идут без сбое�
   ok(game.snapshot().round > 20, game.snapshot().round);
   ok(game.scores.size > 0);
 });
+
+test('чат-бот Серука: на чужом канале её сообщения игра пропускает, на канале Sumaizu она играет', async () => {
+  const { game, backend } = await startRound({ settings: { channel: 'streamer' } });
+  await say(game, 'Seruka', 'молот', { login: 'seruka' });
+  eq([backend.asked, game.snapshot().feed.length], [[], 0]);
+  const own = await startRound({ settings: { channel: 'sumaizu' } });
+  await say(own.game, 'Seruka', 'молот', { login: 'seruka' });
+  eq(own.backend.asked, ['молот']);
+});
